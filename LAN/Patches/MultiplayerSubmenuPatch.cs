@@ -9,7 +9,6 @@ using MegaCrit.Sts2.Core.Nodes.GodotExtensions;
 using MegaCrit.Sts2.Core.Nodes.Screens.MainMenu;
 using LAN.Patches;
 using LAN.Services;
-using LAN.Nodes;
 using BaseLib.Patches.Hooks;
 using MegaCrit.Sts2.Core.Helpers;
 
@@ -18,10 +17,10 @@ namespace LAN.Patches;
 [HarmonyPatch]
 public static class MultiplayerSubmenuPatch
 {
-    public static NMultiplayerSubmenu multiplayerSubmenu;
-    public static NMultiplayerHostSubmenu lanSubmenu;
+    public static NMultiplayerSubmenu? multiplayerSubmenu;
+    public static NMultiplayerHostSubmenu? lanSubmenu;
     public static NJoinFriendScreen? joinLanSubmenu;
-    public static NSubmenuStack submenuStack;
+    public static NSubmenuStack? submenuStack;
 
     [HarmonyPatch(typeof(NSubmenu), nameof(NSubmenu.SetStack))]
     [HarmonyPostfix]
@@ -97,9 +96,9 @@ public static class MultiplayerSubmenuPatch
             lanSubmenu = scene.Instantiate<NMultiplayerHostSubmenu>();
 
             lanSubmenu.Visible = false;
-            multiplayerSubmenu.GetParent().AddChild(lanSubmenu);
+            multiplayerSubmenu?.GetParent().AddChild(lanSubmenu);
 
-            submenuStack.Push(lanSubmenu);
+            submenuStack?.Push(lanSubmenu);
         }
         catch (Exception e)
         {
@@ -116,10 +115,10 @@ public static class MultiplayerSubmenuPatch
             );
             joinLanSubmenu = scene.Instantiate<NJoinFriendScreen>();
             joinLanSubmenu.Visible = false;
-            multiplayerSubmenu.GetParent().AddChild(joinLanSubmenu);
+            multiplayerSubmenu?.GetParent().AddChild(joinLanSubmenu);
             Modify(joinLanSubmenu);
 
-            submenuStack.Push(joinLanSubmenu);
+            submenuStack?.Push(joinLanSubmenu);
         }
         catch (Exception e)
         {

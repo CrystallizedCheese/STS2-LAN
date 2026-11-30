@@ -25,7 +25,7 @@ public static class LanStartHostPatch
             Services.LanHostService.StartHostAsync(
                 gameMode,
                 __instance.GetNode<Control>("%LoadingOverlay"),
-                MultiplayerSubmenuPatch.submenuStack
+                MultiplayerSubmenuPatch.submenuStack!
             )
         );
 

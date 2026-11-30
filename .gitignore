@@ -11,4 +11,5 @@ packages/
 *.user
 Directory.Build.props
 
-/dumps/
+dumps/
+build/
