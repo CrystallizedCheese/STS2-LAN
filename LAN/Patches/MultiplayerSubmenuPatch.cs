@@ -63,8 +63,8 @@ public static class MultiplayerSubmenuPatch
 
             var hostButton = buttonScene.Instantiate<NSubmenuButton>();
             hostButton.CustomMinimumSize = originalButton.CustomMinimumSize;
-            hostButton.GetChild<Label>(3).Text = "Host LAN";
-            hostButton.GetChild<MegaRichTextLabel>(4).Text =
+            hostButton.GetChild<Label>(2).Text = "Host LAN";
+            hostButton.GetChild<MegaRichTextLabel>(3).Text =
                 "Host for your friends on LAN";
 
             hostButton.MouseReleased += OnHostLanPressed;
@@ -72,8 +72,8 @@ public static class MultiplayerSubmenuPatch
 
             var joinButton = buttonScene.Instantiate<NSubmenuButton>();
             joinButton.CustomMinimumSize = originalButton.CustomMinimumSize;
-            joinButton.GetChild<Label>(3).Text = "Join LAN";
-            joinButton.GetChild<MegaRichTextLabel>(4).Text =
+            joinButton.GetChild<Label>(2).Text = "Join LAN";
+            joinButton.GetChild<MegaRichTextLabel>(3).Text =
                 "Join your friends on LAN";
 
             joinButton.MouseReleased += OnJoinLanPressed;

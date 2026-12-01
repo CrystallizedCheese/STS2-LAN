@@ -7,9 +7,11 @@ using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Multiplayer;
 using MegaCrit.Sts2.Core.Multiplayer.Connection;
 using MegaCrit.Sts2.Core.Nodes.CommonUi;
+using MegaCrit.Sts2.Core.Nodes.Screens.Blitz;
 using MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect;
 using MegaCrit.Sts2.Core.Nodes.Screens.CustomRun;
 using MegaCrit.Sts2.Core.Nodes.Screens.DailyRun;
+using MegaCrit.Sts2.Core.Nodes.Screens.Dread;
 using MegaCrit.Sts2.Core.Nodes.Screens.MainMenu;
 using MegaCrit.Sts2.Core.Runs;
 
@@ -74,7 +76,35 @@ public static class LanHostService
                     break;
                 }
 
-                case GameMode.Custom:
+                case GameMode.Blitz:
+                {
+                    var screen =
+                        stack.GetSubmenuType<NBlitzScreen>();
+
+                    screen.InitializeMultiplayerAsHost(
+                        netService,
+                        MaxPlayers
+                    );
+
+                    stack.Push(screen);
+                    break;
+                }
+
+                case GameMode.Dread:
+                {
+                    var screen =
+                        stack.GetSubmenuType<NDreadScreen>();
+
+                    screen.InitializeMultiplayerAsHost(
+                        netService,
+                        MaxPlayers
+                    );
+
+                    stack.Push(screen);
+                    break;
+                }
+                
+                case GameMode.None:
                 {
                     var screen =
                         stack.GetSubmenuType<NCustomRunScreen>();

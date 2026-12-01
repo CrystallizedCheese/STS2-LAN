@@ -5,7 +5,7 @@
   "description": "Slay the Spire 2 LAN mod, connect to other computers via LAN",
   "version": "v0.0.0",
   "min_game_version": "0.107.0",
-  "has_pck": false,
+  "has_pck": true,
   "has_dll": true,
   "affects_gameplay": true
 }
