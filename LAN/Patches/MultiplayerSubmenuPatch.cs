@@ -1,5 +1,3 @@
-using BaseLib.Abstracts;
-using BaseLib.Extensions;
 using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.addons.mega_text;
@@ -9,7 +7,6 @@ using MegaCrit.Sts2.Core.Nodes.GodotExtensions;
 using MegaCrit.Sts2.Core.Nodes.Screens.MainMenu;
 using LAN.Patches;
 using LAN.Services;
-using BaseLib.Patches.Hooks;
 using MegaCrit.Sts2.Core.Helpers;
 
 namespace LAN.Patches;
@@ -47,7 +44,7 @@ public static class MultiplayerSubmenuPatch
 
             if (buttonScene == null)
             {
-                Log.Error("Failed to load submenu button scene!");
+                Log.Err("Failed to load submenu button scene!");
                 return;
             }
 
@@ -55,7 +52,7 @@ public static class MultiplayerSubmenuPatch
 
             if (grid == null)
             {
-                Log.Error("Failed to find submenu button container!");
+                Log.Err("Failed to find submenu button container!");
                 return;
             }
 
@@ -81,7 +78,7 @@ public static class MultiplayerSubmenuPatch
         }
         catch (Exception e)
         {
-            Log.Error($"Multiplayer submenu exception: {e}");
+            Log.Err($"Multiplayer submenu exception: {e}");
         }
     }
 
@@ -102,7 +99,7 @@ public static class MultiplayerSubmenuPatch
         }
         catch (Exception e)
         {
-            Log.Error($"Host LAN exception: {e}");
+            Log.Err($"Host LAN exception: {e}");
         }
     }
 
@@ -122,7 +119,7 @@ public static class MultiplayerSubmenuPatch
         }
         catch (Exception e)
         {
-            Log.Error($"Join LAN exception: {e}");
+            Log.Err($"Join LAN exception: {e}");
         }
     }
     private static LineEdit? _ipInput;
@@ -192,7 +189,7 @@ public static class MultiplayerSubmenuPatch
         }
         catch (Exception e)
         {
-            Log.Error($"LAN connection failed: {e}");
+            Log.Err($"LAN connection failed: {e}");
             _connectButton.Disabled = false;
         }
     }

@@ -25,9 +25,4 @@ public static class Log
     {
         Logger.Info(str);
     }
-
-    internal static void Error(string v)
-    {
-        throw new NotImplementedException();
-    }
 }

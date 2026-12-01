@@ -121,7 +121,7 @@ public static class LanHostService
         }
         catch (Exception e)
         {
-            Log.Error($"LAN hosting failed: {e}");
+            Log.Err($"LAN hosting failed: {e}");
 
             var popup = NErrorPopup.Create(
                 new NetErrorInfo(
